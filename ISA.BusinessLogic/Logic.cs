@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using ISA.Model;
+using ISA.Shared;
+
 
 namespace ISA.BusinessLogic
 {
@@ -31,11 +33,10 @@ namespace ISA.BusinessLogic
         /// <param name="brand">Марка автомобиля.</param>
         /// <param name="price">Стоимость автомобиля.</param>
         /// <returns>Уникальный числовой идентификатор (ID), сгенерированный для нового автомобиля.</returns>
-        public int Create(Car.CarBrand brand, decimal price)
+        public int Create(CarBrand brand, decimal price)
         {
             int newId = _carService.Create(brand, price);
 
-            // Оповещаем Презентер об успешном создании
             OnOperationCompleted?.Invoke($"Автомобиль {brand} успешно добавлен с ID: {newId}");
 
             return newId;
@@ -67,11 +68,11 @@ namespace ISA.BusinessLogic
         /// <param name="newBrand">Новая марка автомобиля.</param>
         /// <param name="newPrice">Новая стоимость автомобиля.</param>
         /// <returns>Значение true, если данные автомобиля успешно обновлены; в противном случае — false.</returns>
-        public bool Update(int id, Car.CarBrand newBrand, decimal newPrice)
+        public bool Update(int id, CarBrand newBrand, decimal newPrice)
         {
             bool isUpdated = _carService.Update(id, newBrand, newPrice);
 
-            // Формируем сообщение в зависимости от результата и оповещаем Презентер
+
             string message = isUpdated
                 ? $"Данные автомобиля с ID {id} успешно обновлены."
                 : $"Не удалось обновить: автомобиль с ID {id} не найден.";
@@ -89,7 +90,6 @@ namespace ISA.BusinessLogic
         {
             bool isDeleted = _carService.Delete(id);
 
-            // Формируем сообщение в зависимости от результата и оповещаем Презентер
             string message = isDeleted
                 ? $"Автомобиль с ID {id} успешно удален."
                 : $"Не удалось удалить: автомобиль с ID {id} не найден.";
@@ -102,7 +102,7 @@ namespace ISA.BusinessLogic
         /// Перенаправляет запрос на группировку всех автомобилей по их маркам в сервис аналитики.
         /// </summary>
         /// <returns>Словарь, где ключом является марка автомобиля, а значением — список автомобилей этой марки.</returns>
-        public Dictionary<Car.CarBrand, List<Car>> GroupByBrand()
+        public Dictionary<CarBrand, List<Car>> GroupByBrand()
         {
             return _carAnalytics.GroupByBrand();
         }

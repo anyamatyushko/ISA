@@ -7,19 +7,19 @@ namespace ISA.WinFormsView
 {
     public partial class UpdateBrandFormView : Form
     {
-        private readonly CarBrandDto _currentBrand;
+        private readonly CarBrand _currentBrand;
 
-        public CarBrandDto SelectedBrand { get; private set; }
+        public CarBrand SelectedBrand { get; private set; }
         public decimal EnteredPrice { get; private set; }
 
-        // Принимаем текущий бренд машины из MainFormView (на случай, если юзер нажмет "Далее")
-        public UpdateBrandFormView(CarBrandDto currentBrand, decimal currentPrice)
+  
+        public UpdateBrandFormView(CarBrand currentBrand, decimal currentPrice)
         {
             InitializeComponent();
             _currentBrand = currentBrand;
         }
 
-        private void OpenUpdatePriceForm(CarBrandDto newBrand)
+        private void OpenUpdatePriceForm(CarBrand newBrand)
         {
             UpdatePriceFormView updatePriceForm = new UpdatePriceFormView();
 
@@ -33,15 +33,13 @@ namespace ISA.WinFormsView
             }
         }
 
-        private void UpdateBMWButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrandDto.BMW);
-        private void UpdateMersedesButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrandDto.Mercedes);
-        private void UpdateVolvoButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrandDto.Volvo);
-        private void UpdateAudiButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrandDto.Audi);
-        private void UpdateVolkswagenButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrandDto.Volkswagen);
+        private void UpdateBMWButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrand.BMW);
+        private void UpdateMersedesButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrand.Mercedes);
+        private void UpdateVolvoButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrand.Volvo);
+        private void UpdateAudiButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrand.Audi);
+        private void UpdateVolkswagenButton_Click(object sender, EventArgs e) => OpenUpdatePriceForm(CarBrand.Volkswagen);
 
-        /// <summary>
-        /// Обрабатывает событие клика по кнопке "Далее" (оставляет бренд без изменений). 
-        /// </summary>
+
         private void NextButton_Click(object sender, EventArgs e)
         {
             OpenUpdatePriceForm(_currentBrand);

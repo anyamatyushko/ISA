@@ -1108,11 +1108,24 @@
       "ISA.Model/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "ISA.Shared": "1.0.0"
+        },
         "compile": {
           "bin/placeholder/ISA.Model.dll": {}
         },
         "runtime": {
           "bin/placeholder/ISA.Model.dll": {}
+        }
+      },
+      "ISA.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/ISA.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ISA.Shared.dll": {}
         }
       }
     }
@@ -3241,12 +3254,18 @@
       "type": "project",
       "path": "../ISA.Model/ISA.Model.csproj",
       "msbuildProject": "../ISA.Model/ISA.Model.csproj"
+    },
+    "ISA.Shared/1.0.0": {
+      "type": "project",
+      "path": "../ISA.Shared/ISA.Shared.csproj",
+      "msbuildProject": "../ISA.Shared/ISA.Shared.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net8.0": [
       "ISA.DataAccessLayer >= 1.0.0",
       "ISA.Model >= 1.0.0",
+      "ISA.Shared >= 1.0.0",
       "Ninject >= 3.3.6"
     ]
   },
@@ -3287,6 +3306,9 @@
             },
             "C:\\MyProjects\\ISA\\ISA.Model\\ISA.Model.csproj": {
               "projectPath": "C:\\MyProjects\\ISA\\ISA.Model\\ISA.Model.csproj"
+            },
+            "C:\\MyProjects\\ISA\\ISA.Shared\\ISA.Shared.csproj": {
+              "projectPath": "C:\\MyProjects\\ISA\\ISA.Shared\\ISA.Shared.csproj"
             }
           }
         }

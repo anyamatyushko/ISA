@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ISA.DataAccessLayer\ISA.DataAccessLayer.csproj" />
     <ProjectReference Include="..\ISA.Model\ISA.Model.csproj" />
+    <ProjectReference Include="..\ISA.Shared\ISA.Shared.csproj" />
   </ItemGroup>
 
 </Project>

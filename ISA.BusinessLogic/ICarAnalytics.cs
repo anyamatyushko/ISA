@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ISA.Shared;
+
 
 namespace ISA.BusinessLogic
 {
@@ -14,7 +16,7 @@ namespace ISA.BusinessLogic
         /// Бизнес-функция для группировки всех существующих автомобилей по их маркам (брендам).
         /// </summary>
         /// <returns>Словарь, где ключом является марка автомобиля, а значением — список автомобилей этой марки.</returns>
-        Dictionary<Car.CarBrand, List<Car>> GroupByBrand();
+        Dictionary<CarBrand, List<Car>> GroupByBrand();
 
         /// <summary>
         /// Бизнес-функция фильтрации для поиска автомобилей, стоимость которых не превышает заданный бюджет покупателя.

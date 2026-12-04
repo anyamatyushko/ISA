@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ISA.Shared;
+
 
 namespace ISA.BusinessLogic
 {
@@ -16,7 +18,7 @@ namespace ISA.BusinessLogic
         /// <param name="brand">Марка автомобиля.</param>
         /// <param name="price">Стоимость автомобиля.</param>
         /// <returns>Уникальный числовой идентификатор (ID), сгенерированный базой данных для нового автомобиля.</returns>
-        int Create(Car.CarBrand brand, decimal price);
+        int Create(CarBrand brand, decimal price);
 
         /// <summary>
         /// Универсальный метод для поиска автомобиля в базе данных по его уникальному идентификатору.
@@ -32,7 +34,7 @@ namespace ISA.BusinessLogic
         /// <param name="newBrand">Новая марка автомобиля.</param>
         /// <param name="newPrice">Новая стоимость автомобиля.</param>
         /// <returns>Значение true, если данные автомобиля успешно обновлены; в противном случае — false.</returns>
-        bool Update(int id, Car.CarBrand newBrand, decimal newPrice);
+        bool Update(int id, CarBrand newBrand, decimal newPrice);
 
         /// <summary>
         /// Универсальный метод для удаления автомобиля из системы по его уникальному идентификатору.

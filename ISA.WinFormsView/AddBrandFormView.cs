@@ -7,7 +7,7 @@ namespace ISA.WinFormsView
 {
     public partial class AddBrandFormView : Form
     {
-        public CarBrandDto SelectedBrand { get; private set; }
+        public CarBrand SelectedBrand { get; private set; }
         public decimal EnteredPrice { get; private set; }
 
         public AddBrandFormView()
@@ -15,7 +15,7 @@ namespace ISA.WinFormsView
             InitializeComponent();
         }
 
-        private void OpenPriceForm(CarBrandDto brand)
+        private void OpenPriceForm(CarBrand brand)
         {
             AddPriceFormView addPriceForm = new AddPriceFormView();
             if (addPriceForm.ShowDialog() == DialogResult.OK)
@@ -28,10 +28,10 @@ namespace ISA.WinFormsView
             }
         }
 
-        private void BMWButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrandDto.BMW);
-        private void MersedesButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrandDto.Mercedes);
-        private void VolvoButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrandDto.Volvo);
-        private void AudiButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrandDto.Audi);
-        private void VolkswagenButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrandDto.Volkswagen);
+        private void BMWButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrand.BMW);
+        private void MersedesButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrand.Mercedes);
+        private void VolvoButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrand.Volvo);
+        private void AudiButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrand.Audi);
+        private void VolkswagenButton_Click(object sender, EventArgs e) => OpenPriceForm(CarBrand.Volkswagen);
     }
 }
