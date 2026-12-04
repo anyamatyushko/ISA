@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ISA.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb61165ed0824a34c629cac04758bc0199a0754d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3f6db21f6fe1e4be1a4feba82cb9619bed5b9988")]
 [assembly: System.Reflection.AssemblyProductAttribute("ISA.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ISA.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
