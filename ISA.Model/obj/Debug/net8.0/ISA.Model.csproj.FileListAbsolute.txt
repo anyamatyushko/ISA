@@ -10,3 +10,7 @@ C:\MyProjects\ISA\ISA.Model\obj\Debug\net8.0\ISA.Model.dll
 C:\MyProjects\ISA\ISA.Model\obj\Debug\net8.0\refint\ISA.Model.dll
 C:\MyProjects\ISA\ISA.Model\obj\Debug\net8.0\ISA.Model.pdb
 C:\MyProjects\ISA\ISA.Model\obj\Debug\net8.0\ref\ISA.Model.dll
+C:\MyProjects\ISA\ISA.Model\bin\Debug\net8.0\ISA.Shared.dll
+C:\MyProjects\ISA\ISA.Model\bin\Debug\net8.0\ISA.Shared.pdb
+C:\MyProjects\ISA\ISA.Model\obj\Debug\net8.0\ISA.Model.csproj.AssemblyReference.cache
+C:\MyProjects\ISA\ISA.Model\obj\Debug\net8.0\ISA.Model.csproj.Up2Date

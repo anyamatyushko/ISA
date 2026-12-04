@@ -16,3 +16,5 @@ C:\MyProjects\ISA\ISA.BusinessLogic\obj\Debug\net8.0\ISA.BusinessLogic.dll
 C:\MyProjects\ISA\ISA.BusinessLogic\obj\Debug\net8.0\refint\ISA.BusinessLogic.dll
 C:\MyProjects\ISA\ISA.BusinessLogic\obj\Debug\net8.0\ISA.BusinessLogic.pdb
 C:\MyProjects\ISA\ISA.BusinessLogic\obj\Debug\net8.0\ref\ISA.BusinessLogic.dll
+C:\MyProjects\ISA\ISA.BusinessLogic\bin\Debug\net8.0\ISA.Shared.dll
+C:\MyProjects\ISA\ISA.BusinessLogic\bin\Debug\net8.0\ISA.Shared.pdb

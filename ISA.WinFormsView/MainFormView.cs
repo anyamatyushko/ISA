@@ -4,20 +4,19 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using ISA.Shared;
-
+using static ISA.Shared.CarDto;
 
 namespace ISA.WinFormsView
 {
     public partial class MainFormView : Form, IView
     {
-        // Кэш текущих машин на экране (нужен для локальной сортировки и предзаполнения окна редактирования)
         private List<CarDto> _currentCars = new List<CarDto>();
 
         public event Action? OnLoadAllCars;
-        public event Action<CarBrandDto, decimal>? OnCreateCar;
-        public event Action<int, CarBrandDto, decimal>? OnUpdateCar;
-        public event Action<int>? OnDeleteCar;
-        public event Action<decimal>? OnFilterByBudget;
+        public event Action<CarDto>? OnCreateCar;
+        public event Action<CarDto>? OnUpdateCar;
+        public event Action<CarDto>? OnDeleteCar;
+        public event Action<CarDto>? OnFilterByBudget;
         public event Action? OnGroupByBrand;
 
         public MainFormView()
@@ -45,7 +44,6 @@ namespace ISA.WinFormsView
             dgvCars.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         }
 
-
         /// <summary>
         /// Отображает переданный список автомобилей в таблице.
         /// </summary>
@@ -61,7 +59,7 @@ namespace ISA.WinFormsView
         /// <summary>
         /// Отрисовывает сгруппированный по брендам список автомобилей с серыми заголовками групп.
         /// </summary>
-        public void DisplayGroupedCars(Dictionary<CarBrandDto, List<CarDto>> groupedData)
+        public void DisplayGroupedCars(Dictionary<CarBrand, List<CarDto>> groupedData)
         {
             if (groupedData.Count == 0)
             {
@@ -76,9 +74,9 @@ namespace ISA.WinFormsView
             dgvCars.Columns.Add("Price", "Цена");
             dgvCars.Rows.Clear();
 
-            foreach (KeyValuePair<CarBrandDto, List<CarDto>> pair in groupedData)
+            foreach (KeyValuePair<CarBrand, List<CarDto>> pair in groupedData)
             {
-                CarBrandDto brand = pair.Key;
+                CarBrand brand = pair.Key;
                 List<CarDto> carsInGroup = pair.Value;
 
                 int headerIndex = dgvCars.Rows.Add();
@@ -104,16 +102,14 @@ namespace ISA.WinFormsView
             MessageBox.Show(message, "Уведомление", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-
         private void AddButton_Click(object sender, EventArgs e)
         {
-            // Дочерняя форма теперь работает как BudgetFormView: не принимает логику, а возвращает свойства
             AddBrandFormView addBrandFormView = new AddBrandFormView();
 
             if (addBrandFormView.ShowDialog() == DialogResult.OK)
             {
-                OnCreateCar?.Invoke(addBrandFormView.SelectedBrand, addBrandFormView.EnteredPrice);
-                OnLoadAllCars?.Invoke(); // Запрашиваем обновленный список для таблицы
+                OnCreateCar?.Invoke(new CarDto(addBrandFormView.SelectedBrand, addBrandFormView.EnteredPrice));
+                OnLoadAllCars?.Invoke();
             }
         }
 
@@ -121,7 +117,6 @@ namespace ISA.WinFormsView
         {
             if (dgvCars.SelectedRows.Count > 0 && dgvCars.SelectedRows[0].Cells[0].Value != null)
             {
-                // Защита от клика по серому заголовку группы
                 if (!int.TryParse(dgvCars.SelectedRows[0].Cells[0].Value.ToString(), out int selectedId))
                 {
                     ShowMessage("Пожалуйста, выберите строку с конкретным автомобилем, а не заголовок группы.");
@@ -131,12 +126,11 @@ namespace ISA.WinFormsView
                 var selectedCar = _currentCars.FirstOrDefault(c => c.Id == selectedId);
                 if (selectedCar == null) return;
 
-                // Передаем в окно редактирования только DTO-данные для предзаполнения полей
                 UpdateBrandFormView updateBrandFormView = new UpdateBrandFormView(selectedCar.Brand, selectedCar.Price);
 
                 if (updateBrandFormView.ShowDialog() == DialogResult.OK)
                 {
-                    OnUpdateCar?.Invoke(selectedId, updateBrandFormView.SelectedBrand, updateBrandFormView.EnteredPrice);
+                    OnUpdateCar?.Invoke(new CarDto(selectedId, updateBrandFormView.SelectedBrand, updateBrandFormView.EnteredPrice));
                     OnLoadAllCars?.Invoke();
                 }
             }
@@ -154,7 +148,7 @@ namespace ISA.WinFormsView
             if (budgetFormView.ShowDialog() == DialogResult.OK)
             {
                 decimal maxBudget = budgetFormView.EnteredBudget;
-                OnFilterByBudget?.Invoke(maxBudget);
+                OnFilterByBudget?.Invoke(new CarDto { MaxBudget = maxBudget });
             }
         }
 
@@ -168,7 +162,7 @@ namespace ISA.WinFormsView
                     return;
                 }
 
-                OnDeleteCar?.Invoke(selectedId);
+                OnDeleteCar?.Invoke(new CarDto(selectedId));
                 OnLoadAllCars?.Invoke();
             }
             else
@@ -200,7 +194,5 @@ namespace ISA.WinFormsView
         {
             OnLoadAllCars?.Invoke();
         }
-
-
     }
 }

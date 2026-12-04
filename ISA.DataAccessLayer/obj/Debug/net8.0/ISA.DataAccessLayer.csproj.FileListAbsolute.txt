@@ -14,3 +14,5 @@ C:\MyProjects\ISA\ISA.DataAccessLayer\obj\Debug\net8.0\ISA.DataAccessLayer.dll
 C:\MyProjects\ISA\ISA.DataAccessLayer\obj\Debug\net8.0\refint\ISA.DataAccessLayer.dll
 C:\MyProjects\ISA\ISA.DataAccessLayer\obj\Debug\net8.0\ISA.DataAccessLayer.pdb
 C:\MyProjects\ISA\ISA.DataAccessLayer\obj\Debug\net8.0\ref\ISA.DataAccessLayer.dll
+C:\MyProjects\ISA\ISA.DataAccessLayer\bin\Debug\net8.0\ISA.Shared.dll
+C:\MyProjects\ISA\ISA.DataAccessLayer\bin\Debug\net8.0\ISA.Shared.pdb

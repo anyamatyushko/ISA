@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using ISA.Model;
 using ISA.DataAccessLayer;
+using ISA.Shared;
+
 
 namespace ISA.BusinessLogic
 {
@@ -19,10 +21,10 @@ namespace ISA.BusinessLogic
         /// Бизнес-функция для группировки всех существующих автомобилей по их маркам (брендам).
         /// </summary>
         /// <returns>Словарь, где ключом является марка автомобиля, а значением — список автомобилей этой марки.</returns>
-        public Dictionary<Car.CarBrand, List<Car>> GroupByBrand()
+        public Dictionary<CarBrand, List<Car>> GroupByBrand()
         {
             var allCars = _carRepository.GetAll();
-            var result = new Dictionary<Car.CarBrand, List<Car>>();
+            var result = new Dictionary<CarBrand, List<Car>>();
             foreach (var car in allCars)
             {
                 if (!result.ContainsKey(car.Brand)) result[car.Brand] = new List<Car>();

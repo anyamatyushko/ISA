@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ISA.WinFormsView")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+720269ec6f9bfac66c17891bde3f401f8f52dcb6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb61165ed0824a34c629cac04758bc0199a0754d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ISA.WinFormsView")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ISA.WinFormsView")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

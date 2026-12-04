@@ -1,25 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using ISA.BusinessLogic;
 using ISA.Model;
 using ISA.Shared;
+using static ISA.Shared.CarDto;
 
 namespace ISA.Presenter
 {
-    /// <summary>
-    /// Презентер, связывающий представление (IView) и бизнес-логику (ILogic) через события.
-    /// </summary>
     public class CarPresenter
     {
         private readonly IView _view;
         private readonly ILogic _logic;
 
         /// <summary>
-        /// Инициализирует презентер и подписывает его на события экрана и модели.
+        /// Инициализирует презентер и подписывает его на события вида и логики.
         /// </summary>
-        /// <param name="view">Абстракция пользовательского интерфейса (Консоль или WinForms).</param>
-        /// <param name="logic">Фасад бизнес-логики приложения.</param>
+        /// <param name="view">Интерфейс представления.</param>
+        /// <param name="logic">Интерфейс бизнес-логики.</param>
         public CarPresenter(IView view, ILogic logic)
         {
             _view = view;
@@ -31,109 +28,116 @@ namespace ISA.Presenter
             _view.OnDeleteCar += DeleteCar;
             _view.OnFilterByBudget += FilterByBudget;
             _view.OnGroupByBrand += GroupByBrand;
-       
-            _logic.OnOperationCompleted += HandleModelNotification;
+
+            _logic.OnOperationCompleted += OnOperationCompleted;
         }
 
         /// <summary>
-        /// Обрабатывает уведомления от бизнес-логики и передает их на экран.
+        /// Выводит сообщение от бизнес-логики на экран.
         /// </summary>
-        private void HandleModelNotification(string message)
+        /// <param name="message">Текст сообщения.</param>
+        private void OnOperationCompleted(string message)
         {
             _view.ShowMessage(message);
         }
 
         /// <summary>
-        /// Загружает все автомобили из логики, переводит в DTO и отправляет на отрисовку.
+        /// Загружает список всех машин и передает их в представление.
         /// </summary>
         private void LoadAllCars()
         {
-            var cars = _logic.GetAll();
-            var dtos = cars.Select(MapToDto).ToList();
-            _view.DisplayCars(dtos);
-        }
+            List<Car> cars = _logic.GetAll();
+            List<CarDto> carDtos = new List<CarDto>();
 
-        /// <summary>
-        /// Переводит DTO-данные в доменный тип и передает запрос на создание автомобиля в логику.
-        /// </summary>
-        private void CreateCar(CarBrandDto brandDto, decimal price)
-        {
-            try
+            foreach (Car car in cars)
             {
-                var modelBrand = (Car.CarBrand)Enum.Parse(typeof(Car.CarBrand), brandDto.ToString());
-                _logic.Create(modelBrand, price);
-                LoadAllCars(); // Обновляем список на экране после добавления
+                carDtos.Add(new CarDto
+                {
+                    Id = car.Id,
+                    Brand = car.Brand,
+                    Price = car.Price
+                });
             }
-            catch (Exception ex)
-            {
-                _view.ShowMessage($"Ошибка при создании: {ex.Message}");
-            }
+
+            _view.DisplayCars(carDtos);
         }
 
         /// <summary>
-        /// Передает запрос на обновление данных автомобиля в логику.
+        /// Передает данные для создания новой машины в логику.
         /// </summary>
-        private void UpdateCar(int id, CarBrandDto brandDto, decimal price)
+        /// <param name="e">Данные новой машины.</param>
+        private void CreateCar(CarDto e)
         {
-            try
-            {
-                var modelBrand = (Car.CarBrand)Enum.Parse(typeof(Car.CarBrand), brandDto.ToString());
-                _logic.Update(id, modelBrand, price);
-                LoadAllCars(); // Обновляем список на экране после редактирования
-            }
-            catch (Exception ex)
-            {
-                _view.ShowMessage($"Ошибка при обновлении: {ex.Message}");
-            }
+            _logic.Create(e.Brand, e.Price);
         }
 
         /// <summary>
-        /// Передает запрос на удаление автомобиля по ID в логику.
+        /// Передает данные для обновления машины в логику.
         /// </summary>
-        private void DeleteCar(int id)
+        /// <param name="e">Обновленные данные машины.</param>
+        private void UpdateCar(CarDto e)
         {
-            _logic.Delete(id);
-            LoadAllCars(); // Обновляем список на экране после удаления
+            _logic.Update(e.Id, (CarBrand)e.Brand, e.Price);
         }
 
         /// <summary>
-        /// Запрашивает отфильтрованные по бюджету автомобили и отправляет их на экран.
+        /// Удаляет машину по ID.
         /// </summary>
-        private void FilterByBudget(decimal maxBudget)
+        /// <param name="e">Данные с ID удаляемой машины.</param>
+        private void DeleteCar(CarDto e)
         {
-            var cars = _logic.GetCarByBudget(maxBudget);
-            var dtos = cars.Select(MapToDto).ToList();
-            _view.DisplayCars(dtos);
+            _logic.Delete(e.Id);
         }
 
         /// <summary>
-        /// Запрашивает сгруппированные по брендам автомобили, конвертирует словарь в DTO и передает на экран.
+        /// Фильтрует машины по бюджету и отправляет результат на экран.
+        /// </summary>
+        /// <param name="e">Данные с максимальным бюджетом.</param>
+        private void FilterByBudget(CarDto e)
+        {
+            List<Car> cars = _logic.GetCarByBudget(e.MaxBudget);
+            List<CarDto> carDtos = new List<CarDto>();
+
+            foreach (Car car in cars)
+            {
+                carDtos.Add(new CarDto
+                {
+                    Id = car.Id,
+                    Brand = car.Brand,
+                    Price = car.Price
+                });
+            }
+
+            _view.DisplayCars(carDtos);
+        }
+
+        /// <summary>
+        /// Группирует машины по брендам и передает словарь в представление.
         /// </summary>
         private void GroupByBrand()
         {
-            var grouped = _logic.GroupByBrand();
-            var groupedDtos = new Dictionary<CarBrandDto, List<CarDto>>();
+            var groupedCars = _logic.GroupByBrand();
+            var result = new Dictionary<CarBrand, List<CarDto>>();
 
-            foreach (var item in grouped)
+            foreach (var item in groupedCars)
             {
-                var brandDto = (CarBrandDto)Enum.Parse(typeof(CarBrandDto), item.Key.ToString());
-                groupedDtos[brandDto] = item.Value.Select(MapToDto).ToList();
+                CarBrand brand = item.Key;
+                List<CarDto> list = new List<CarDto>();
+
+                foreach (Car car in item.Value)
+                {
+                    list.Add(new CarDto
+                    {
+                        Id = car.Id,
+                        Brand = car.Brand,
+                        Price = car.Price
+                    });
+                }
+
+                result[brand] = list;
             }
 
-            _view.DisplayGroupedCars(groupedDtos);
-        }
-
-        /// <summary>
-        /// Вспомогательный метод-маппер: преобразует доменную модель Car в DTO-объект для View.
-        /// </summary>
-        private CarDto MapToDto(Car car)
-        {
-            return new CarDto
-            {
-                Id = car.Id,
-                Brand = (CarBrandDto)Enum.Parse(typeof(CarBrandDto), car.Brand.ToString()),
-                Price = car.Price
-            };
+            _view.DisplayGroupedCars(result);
         }
     }
 }

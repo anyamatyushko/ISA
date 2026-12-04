@@ -2,42 +2,21 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Ninject;
-using ISA.BusinessLogic;
-using ISA.Presenter;
 using ISA.Shared;
-
+using static ISA.Shared.CarDto;
 
 namespace ISA.ConsoleView
 {
-    class Program : IView
+    public class ConsoleMenu : IView
     {
         private List<CarDto> _lastLoadedCars = new List<CarDto>();
 
         public event Action? OnLoadAllCars;
-        public event Action<CarBrandDto, decimal>? OnCreateCar;
-        public event Action<int, CarBrandDto, decimal>? OnUpdateCar;
-        public event Action<int>? OnDeleteCar;
-        public event Action<decimal>? OnFilterByBudget;
+        public event Action<CarDto>? OnCreateCar;
+        public event Action<CarDto>? OnUpdateCar;
+        public event Action<CarDto>? OnDeleteCar;
+        public event Action<CarDto>? OnFilterByBudget;
         public event Action? OnGroupByBrand;
-
-        static void Main(string[] args)
-        {
-            AppDomain.CurrentDomain.SetData("DataDirectory", AppContext.BaseDirectory);
-
-            string userFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            string dbPath = Path.Combine(userFolder, "MySharedCarDb.mdf");
-            string connectionString = $@"Server=(localdb)\MSSQLLocalDB;Initial Catalog=MySharedCarDb;Integrated Security=true;AttachDbFileName={dbPath};";
-
-            // 1. Создаем консольное представление
-            var program = new Program();
-
-            // 2. Передаем его в точку сборки в Презентере
-            AppComposer.Compose(program, connectionString);
-
-            // 3. Запускаем меню
-            program.Run();
-        }
 
         /// <summary>
         /// Запускает основной цикл консольного меню приложения.
@@ -88,8 +67,6 @@ namespace ISA.ConsoleView
             }
         }
 
-    
-
         /// <summary>
         /// Выводит переданный список автомобилей в окно консоли.
         /// </summary>
@@ -113,7 +90,7 @@ namespace ISA.ConsoleView
         /// <summary>
         /// Выводит сгруппированный по маркам список автомобилей в окно консоли.
         /// </summary>
-        public void DisplayGroupedCars(Dictionary<CarBrandDto, List<CarDto>> groupedCars)
+        public void DisplayGroupedCars(Dictionary<CarBrand, List<CarDto>> groupedCars)
         {
             if (groupedCars.Count == 0)
             {
@@ -140,8 +117,6 @@ namespace ISA.ConsoleView
             Console.WriteLine(message);
         }
 
-     
-
         /// <summary>
         /// Очищает консоль и запрашивает через событие вывод всех автомобилей.
         /// </summary>
@@ -160,12 +135,12 @@ namespace ISA.ConsoleView
         private void AddNewCar()
         {
             Console.Clear();
-            CarBrandDto brand = SelectBrandMenu();
+            CarBrand brand = SelectBrandMenu();
             Console.Write("Введите цену автомобиля: ");
 
             if (decimal.TryParse(Console.ReadLine(), out decimal price) && price >= 0)
             {
-                OnCreateCar?.Invoke(brand, price);
+                OnCreateCar?.Invoke(new CarDto(brand, price));
             }
             else
             {
@@ -196,12 +171,12 @@ namespace ISA.ConsoleView
                 else
                 {
                     Console.WriteLine($"Вы редактируете: {car.Brand} Текущая цена: {car.Price:C}");
-                    CarBrandDto newBrand = SelectBrandMenu();
+                    CarBrand newBrand = SelectBrandMenu();
 
                     Console.Write("Введите новую цену: ");
                     if (decimal.TryParse(Console.ReadLine(), out decimal newPrice) && newPrice >= 0)
                     {
-                        OnUpdateCar?.Invoke(id, newBrand, newPrice);
+                        OnUpdateCar?.Invoke(new CarDto(id, newBrand, newPrice));
                     }
                     else
                     {
@@ -230,7 +205,7 @@ namespace ISA.ConsoleView
 
             if (int.TryParse(Console.ReadLine(), out int id))
             {
-                OnDeleteCar?.Invoke(id);
+                OnDeleteCar?.Invoke(new CarDto(id));
             }
             else
             {
@@ -251,7 +226,7 @@ namespace ISA.ConsoleView
 
             if (decimal.TryParse(Console.ReadLine(), out decimal maxBudget) && maxBudget >= 0)
             {
-                OnFilterByBudget?.Invoke(maxBudget);
+                OnFilterByBudget?.Invoke(new CarDto { MaxBudget = maxBudget });
             }
             else
             {
@@ -277,12 +252,12 @@ namespace ISA.ConsoleView
         /// <summary>
         /// Вспомогательное меню выбора марки автомобиля из перечисления CarBrandDto.
         /// </summary>
-        private CarBrandDto SelectBrandMenu()
+        private CarBrand SelectBrandMenu()
         {
             while (true)
             {
                 Console.WriteLine("\nДоступные марки автомобилей:");
-                var brands = (CarBrandDto[])Enum.GetValues(typeof(CarBrandDto));
+                var brands = (CarBrand[])Enum.GetValues(typeof(CarBrand));
                 for (int i = 0; i < brands.Length; i++)
                 {
                     Console.WriteLine($"{i + 1}. {brands[i]}");
@@ -297,6 +272,5 @@ namespace ISA.ConsoleView
                 Console.WriteLine("Неверный выбор. Повторите ввод.");
             }
         }
-
     }
 }

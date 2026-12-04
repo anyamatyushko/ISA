@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using ISA.Model;
 using ISA.DataAccessLayer;
+using ISA.Shared;
+
 
 namespace ISA.BusinessLogic
 {
@@ -22,7 +24,7 @@ namespace ISA.BusinessLogic
         /// <param name="brand">Марка автомобиля.</param>
         /// <param name="price">Стоимость автомобиля.</param>
         /// <returns>Уникальный числовой идентификатор (ID), сгенерированный базой данных для нового автомобиля.</returns>
-        public int Create(Car.CarBrand brand, decimal price)
+        public int Create(CarBrand brand, decimal price)
         {
             if (price <= 0) throw new ArgumentException("Стоимость должна быть больше нуля!");
             var car = new Car { Brand = brand, Price = price };
@@ -49,7 +51,7 @@ namespace ISA.BusinessLogic
         /// <param name="newBrand">Новая марка автомобиля.</param>
         /// <param name="newPrice">Новая стоимость автомобиля.</param>
         /// <returns>Значение true, если данные автомобиля успешно обновлены; в противном случае — false.</returns>
-        public bool Update(int id, Car.CarBrand newBrand, decimal newPrice)
+        public bool Update(int id, CarBrand newBrand, decimal newPrice)
         {
             var car = new Car { Id = id, Brand = newBrand, Price = newPrice };
             return _carRepository.Update(car);
